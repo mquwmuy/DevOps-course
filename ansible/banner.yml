@@ -1,0 +1,19 @@
+
+---
+- name: Configure the workshop banner
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    workshop_message: "DevOps Workshop | Group: IT9.24.2-BE | Student code: 13052008"
+
+  tasks:
+    - name: Create workshop banner
+      ansible.builtin.copy:
+        dest: /data/banner.txt
+        content: "{{ workshop_message }}\n"
+        mode: "0644"
+        owner: "10001"
+        group: "10001"
